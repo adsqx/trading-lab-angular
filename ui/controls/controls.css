@@ -34,7 +34,8 @@
 #app [data-ui-control="icon"] {
   padding:0;align-items:center;justify-content:center;line-height:1;text-align:center;
 }
-#app [data-ui-control="icon"]>svg {vertical-align:middle;}
+#app [data-ui-control="icon"]>svg,
+#app [data-ui-control="icon"]>tl-icon>svg {vertical-align:middle;}
 #app .shell .top-actions>button[data-ui-control="icon"],
 #app .shell .compact-layout-picker,
 #app .shell .mobile-topbar :is(.mobile-theme,.mobile-layout-picker) {
@@ -44,7 +45,8 @@
   color:var(--accent);background:var(--ctl-hover);
   border-color:color-mix(in srgb,var(--accent) 26%,var(--ctl-line));
 }
-#app .shell .top-actions>button>svg {height:19px;width:19px;}
+#app .shell .top-actions>button>svg,
+#app .shell .top-actions>button>tl-icon>svg {height:19px;width:19px;}
 #app .shell .topbar .desktop-layout-picker {background:var(--ctl-surface);border-color:var(--ctl-line);}
 #app .shell .desktop-layout-picker button {font-size:.875rem;}
 #app .shell .chart-tools [data-ui-control="icon"] {min-width:36px;width:36px;height:36px;}

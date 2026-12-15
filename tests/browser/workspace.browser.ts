@@ -92,3 +92,20 @@ test('theme and layouts apply; chart worker remains the preferred renderer',asyn
   await page.getByRole('button',{name:/Następna karta:/}).click();
   await expect(page.getByRole('heading',{name:'Ethereum',exact:true})).toBeVisible();
 });
+
+test('shared extra query survives a layout choice, navigation and browser back',async({page},info)=>{
+  await page.goto('/rynki/NIEZNANA?uklad=nastepny&szerokosc=marginesy&referencja=test#sprawdz');
+  const mobile=info.project.name==='mobile';
+  const wanted=mobile?'nastepny-z-boksami':'wczesniejszy';
+  if(mobile)await page.getByRole('combobox',{name:'Układ panelu',exact:true}).selectOption(wanted);
+  else await page.getByRole('button',{name:'Wcześniejszy',exact:true}).click();
+  await page.waitForURL(u=>u.searchParams.get('uklad')===wanted);
+  const target=page.getByRole('navigation',{name:mobile?'Nawigacja mobilna':'Nawigacja',exact:true}).getByRole('link',{name:'Analityka',exact:true});
+  await expect(target).toHaveAttribute('href',new RegExp('uklad='+wanted));
+  await expect(target).toHaveAttribute('href',/referencja=test/);
+  if(mobile)await target.tap();else await target.click();
+  await expect(page).toHaveURL(/\/analityka\?/);
+  await page.goBack();
+  await page.waitForURL(u=>u.pathname==='/rynki'&&u.searchParams.get('uklad')===wanted);
+  expect(new URL(page.url()).hash).toBe('#sprawdz');
+});
