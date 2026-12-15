@@ -1,0 +1,67 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "cli": {
+    "analytics": false
+  },
+  "projects": {
+    "trading-lab": {
+      "projectType": "application",
+      "root": "",
+      "sourceRoot": "src",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "src/main.ts",
+            "index": "src/index.html",
+            "tsConfig": "tsconfig.json",
+            "outputPath": "dist/trading-lab",
+            "styles": [
+              "ui/inter-latin.css",
+              "node_modules/@fontsource/rajdhani/latin-600.css",
+              "ui/workspace-heading.css",
+              "ui/analytics-page.css",
+              "ui/chart-terminal.css",
+              "ui/market-directory.css",
+              "ui/theme.css",
+              "ui/market-components.css",
+              "ui/mobile-shell.css",
+              "ui/bottom-sheet.css",
+              "ui/public-demo.css",
+              "ui/mobile-flat.css",
+              "ui/polished-ui.css",
+              "ui/desktop-layout.css",
+              "ui/markets-scene.css",
+              "ui/home-panel.css",
+              "ui/layout-variant.css",
+              "ui/theme-tokens.css",
+              "ui/premium-theme.css",
+              "ui/workspace-rail.css",
+              "ui/controls/controls.css",
+              "ui/demo-chat.css",
+              "src/styles.css"
+            ]
+          },
+          "configurations": {
+            "production": {
+              "optimization": true,
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "options": {
+            "buildTarget": "trading-lab:build:development"
+          }
+        }
+      }
+    }
+  }
+}
