@@ -7,8 +7,8 @@ import { sparkPath } from '../../ui/sparkline';
 import { tone } from '../../ui/model';
 
 @Component({selector:'tl-directory',host:{style:'display:contents'},changeDetection:ChangeDetectionStrategy.OnPush,template:`
-<main class="content public-demo-content" [class.workspace-route-flow]="!model.expanded()">
-  <section [attr.class]="model.expanded()?'markets-directory-panel workspace-route-flow':null" aria-label="Rynki w symulatorze">
+<div class="public-demo-content">
+  <section aria-label="Rynki w symulatorze">
     <div class="markets-menu markets-full public-market-list">
       <header class="market-directory-head">
         <div class="directory-count"><strong>Instrumenty</strong><small aria-live="polite">{{model.store.search().trim()?model.matches().length+' / ':''}}{{total}}</small></div>
@@ -42,7 +42,7 @@ import { tone } from '../../ui/model';
       @if(model.matches().length>model.store.limit()){<button class="market-load-more" type="button" data-ui-control="button" (click)="model.more()">Pokaż więcej instrumentów</button>}
     </div>
   </section>
-</main>`})
+</div>`})
 export class Directory {
   readonly model=inject(Workspace);readonly quotes=quotes;readonly traces=traces;readonly total=catalog.length;
   readonly formatContract=formatContract;readonly formatPrice=directoryPrice;readonly move=dailyMove;readonly tone=tone;readonly path=sparkPath;

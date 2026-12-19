@@ -30,3 +30,19 @@ Open the development URL (usually `http://localhost:4200`). To serve the built a
 - `ui/`: shared TypeScript simulation, layout helpers, market/route parsing, formatting, chart geometry/renderer/protocol and the original style sheets. The interactive Angular features use **Angular Signal Store**, not a Solid or React compatibility layer.
 
 Exact published adapter/core versions are locked in `package-lock.json`. This repo does not bundle private application code, credentials or provider settings. Unit tests cover the neutral logic and network boundary; the mounted Playwright suite covers the real built entry point on desktop and a mobile viewport.
+
+### Trwały układ przestrzeni roboczej
+
+Rama, lewe menu, tytuł, panel kontekstu i rzeczywisty obszar przewijania są
+montowane raz. Angular RouterOutlet podmienia wyłącznie zawartość głównej kolumny.
+Menu nie należy do przewijanego obszaru. Na szerokim ekranie prawa kolumna
+pozostaje widoczna przy przewijaniu, a na wąskim dołącza do treści pod głównymi
+widżetami. Na telefonie widok instrumentu zmienia stan tej samej ramy.
+
+Jeden widżet podsumowania przyjmuje dane dla aktualnej trasy. Wybór instrumentu
+w Analityce aktualizuje również podsumowanie, bez przebudowy panelu. Panel i
+widok instrumentu używają tego samego komponentu wykresu świecowego. Wszystkie
+notowania i odpowiedzi czatu w tym repozytorium pozostają lokalną symulacją.
+
+Testy przeglądarkowe sprawdzają tożsamość węzłów DOM między trasami oraz
+współrzędne bocznych paneli podczas przewijania kółkiem.

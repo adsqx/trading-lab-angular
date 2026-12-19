@@ -20,7 +20,6 @@
             "styles": [
               "ui/inter-latin.css",
               "node_modules/@fontsource/rajdhani/latin-600.css",
-              "ui/workspace-heading.css",
               "ui/analytics-page.css",
               "ui/chart-terminal.css",
               "ui/market-directory.css",
@@ -32,15 +31,14 @@
               "ui/mobile-flat.css",
               "ui/polished-ui.css",
               "ui/desktop-layout.css",
-              "ui/markets-scene.css",
-              "ui/home-panel.css",
               "ui/layout-variant.css",
               "ui/theme-tokens.css",
               "ui/premium-theme.css",
               "ui/workspace-rail.css",
               "ui/controls/controls.css",
               "ui/demo-chat.css",
-              "src/styles.css"
+              "src/styles.css",
+              "ui/workspace-layout.css"
             ]
           },
           "configurations": {

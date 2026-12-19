@@ -24,21 +24,7 @@ import { format,tone } from '../../ui/model';
     <span>OBRÓT 24H <b>{{format(model.market().quoteVolume,0)}}</b></span>
   </div>
 </section>
-<section class="card public-depth">
-  <header class="card-head"><b>Arkusz zleceń</b><span>Top 5 · symulacja</span></header>
-  <div class="public-depth-grid">
-    <div><h3>Kupno</h3>
-      @for(level of model.market().bids.slice(0,5);track $index){
-        <div class="book-row bid"><span>{{format(level.price,10)}}</span><span>{{format(level.quantity,6)}}</span></div>
-      } @empty {<p>Brak danych.</p>}
-    </div>
-    <div><h3>Sprzedaż</h3>
-      @for(level of model.market().asks.slice(0,5);track $index){
-        <div class="book-row ask"><span>{{format(level.price,10)}}</span><span>{{format(level.quantity,6)}}</span></div>
-      } @empty {<p>Brak danych.</p>}
-    </div>
-  </div>
-</section>`})
+`})
 export class Panel {
   readonly model=inject(Workspace);readonly format=format;readonly tone=tone;
   readonly intervals:readonly ChartInterval[]=['1s','30s','1m','5m','15m'];
