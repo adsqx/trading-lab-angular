@@ -65,7 +65,7 @@ export class Header implements AfterViewInit {
 }
 
 @Component({selector:'aside[tlRail]',imports:[NavIcon],changeDetection:ChangeDetectionStrategy.OnPush,
- host:{class:'sidebar workspace-left-rail public-analytics-sidebar','aria-label':'Lewy panel Trading Lab'},template:`
+ host:{class:'sidebar workspace-left-rail','aria-label':'Lewy panel Trading Lab'},template:`
     <div class="workspace-rail-head">
       <div class="workspace-rail-brand">
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><strong>Twoja przestrzeń</strong>
@@ -74,7 +74,7 @@ export class Header implements AfterViewInit {
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path [attr.d]="icons()?'M8 5v14m4-10 3 3-3 3':'M10 5v14m6-10-3 3 3 3'"/></svg>
       </button>
     </div>
-    <nav aria-label="Nawigacja przestrzeni">
+    <nav aria-label="Nawigacja boczna">
       @for(item of model.destinations;track item.kind){
         <a class="nav" [class.active]="model.isActive(item.kind)" [href]="model.href(model.paths[item.kind])" [attr.aria-current]="model.isActive(item.kind)?'page':null"
         [attr.aria-label]="item.label" [title]="item.label" (click)="model.open($event,model.paths[item.kind])"><tl-icon [name]="item.kind"/><span class="workspace-rail-label">{{item.label}}</span></a>

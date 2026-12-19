@@ -1,6 +1,7 @@
 import { DestroyRef, Injectable, inject } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 import { SignalStore } from '@adsq/angular-signal-store';
+import { formatContract } from '../../ui/market-catalog';
 import { catalog, marketSnapshot } from '../../ui/simulator';
 import { bySymbol, catalogQuery, lastQuery, selectRows } from '../../ui/market-queries';
 import { marketPath, readMarketRoute, routeTitle, workspacePaths, type MarketRoute } from '../../ui/market-route';
@@ -74,11 +75,10 @@ export class Workspace {
     document.title=routeTitle(route);
     const initialized=this.initialized;
     this.initialized=true;
-    if(same&&initialized)return;
+    if(!initialized||same)return;
     this.motion.snap(false);
     this.panel?.scrollTo({top:0,behavior:'instant'});
-    window.scrollTo({top:0,behavior:'instant'});
-    const target=route.kind==='home'?'trading-home-title':route.kind==='instrument'?(this.sheet()?'market-sheet-title':'instrument-page-title'):this.heading()?.id;
+    const target=this.heading().id;
     const token=++this.focusToken;
     if(target) requestAnimationFrame(()=>{if(token===this.focusToken)document.getElementById(target)?.focus({preventScroll:true});});
   }
@@ -92,7 +92,10 @@ export class Workspace {
   expanded = ()=>this.store.layout()!=='wczesniejszy';
   mode = ()=>layoutForViewport(this.store.layout(),this.store.phone());
   edge = ()=>isEdgeLayout(this.mode());
-  heading = ()=>workspaceHeadingFor(this.kind(),this.expanded());
+  heading = () => {
+    const instrument = this.selected();
+    return workspaceHeadingFor(this.kind(), this.symbol(), instrument ? formatContract(instrument.contractType) : 'Instrument', this.sheet());
+  };
   isActive = (kind:keyof typeof workspacePaths)=>(this.kind()==='instrument'?'markets':this.kind())===kind;
   href = (path:string)=>{
     const u=new URL(path,location.origin);

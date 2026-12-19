@@ -7,7 +7,7 @@ type GuideMessage={id:string;role:'user'|'assistant';content:string;complete:boo
 const intro:GuideMessage={id:'welcome',role:'assistant',complete:true,content:'Jak działa wykres, arkusz lub skaner? Wybierz temat albo wpisz pytanie.'};
 
 @Component({selector:'tl-guide-chat',host:{style:'display:contents'},changeDetection:ChangeDetectionStrategy.OnPush,providers:[SignalStore],imports:[ChatMaker,MessageFieldDirective],template:`
-<main class="content public-demo-content workspace-route-flow">
+<div class="public-demo-content">
   <section class="demo-guide" aria-label="Lokalny przewodnik">
     <div class="guide-head"><strong>Przewodnik po rynku</strong><button type="button" data-ui-control="button" (click)="reset()">Wyczyść</button></div>
     <div #log class="guide-thread" role="log" aria-label="Wiadomości" [attr.aria-busy]="store.busy()">
@@ -29,7 +29,7 @@ const intro:GuideMessage={id:'welcome',role:'assistant',complete:true,content:'J
     </form>
     <small>Symulacja bez AI. Pytania zostają w tej karcie do wyjścia z czatu.</small>
   </section>
-</main>`})
+</div>`})
 export class GuideChat {
   private readonly destroy=inject(DestroyRef);
   readonly channel=inject(ChatService).openChannel();
